@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProcessFlow · Producer–Consumer Simulation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c1f2e'/%3E%3Cpath d='M16 20h19l-7 7h20M48 44H29l7-7H16' fill='none' stroke='%235ce1b9' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><svg viewBox="0 0 64 64" aria-label="ProcessFlow logo"><rect width="64" height="64" rx="16" fill="#0c1f2e"/><path d="M16 20h19l-7 7h20M48 44H29l7-7H16" fill="none" stroke="#5ce1b9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>ProcessFlow</strong><span>Producer–Consumer Simulation</span></div></div>
+    <div class="course"><b>Operating Systems II</b><span>Université Dr Yahia Farès de Médéa · 2026–2027</span></div>
+  </header>
+  <main class="layout">
+    <section class="workspace">
+      <div class="intro"><div><p class="eyebrow">SYNCHRONIZATION LAB</p><h1>Producers → Bounded Buffer → Consumers</h1><p class="muted">Watch real semaphore-controlled operations move through a shared buffer.</p></div><span id="runBadge" class="badge idle">IDLE</span></div>
+      <div class="flow-card">
+        <div class="process-column" id="producers"><h3>Producers</h3></div>
+        <div class="flow-arrow"><span>PRODUCE</span><div>→</div></div>
+        <div class="buffer-panel"><div class="buffer-title"><h3>Bounded Buffer</h3><span id="occupancy">0 / 5</span></div><div id="buffer" class="buffer"></div><div class="buffer-caption"><span>FIFO queue</span><span id="bufferState">Empty</span></div></div>
+        <div class="flow-arrow"><span>CONSUME</span><div>→</div></div>
+        <div class="process-column" id="consumers"><h3>Consumers</h3></div>
+      </div>
+      <div class="control-grid">
+        <div class="panel controls"><div class="panel-title"><h2>Controls</h2><span class="hint">Backend-driven</span></div><div class="buttons"><button id="play" class="primary">▶ Play</button><button id="pause">Ⅱ Pause</button><button id="step">＋ Step Forward</button><button id="reset">↺ Reset</button></div><div class="config"><label>Capacity <input id="capacity" type="number" min="1" max="12" value="5"></label><label>Producers <input id="producersInput" type="number" min="1" max="5" value="2"></label><label>Consumers <input id="consumersInput" type="number" min="1" max="5" value="2"></label><label>Speed <input id="speed" type="range" min="0.5" max="5" step="0.5" value="1"><output id="speedValue">1×</output></label><button id="applyConfig" class="apply">Apply configuration</button></div></div>
+        <div class="panel sync"><div class="panel-title"><h2>Synchronization</h2><span class="hint">Live values</span></div><div class="semaphores"><div><span class="sem-dot empty-dot"></span><b>empty</b><strong id="emptySem">5</strong><small>available slots</small></div><div><span class="sem-dot full-dot"></span><b>full</b><strong id="fullSem">0</strong><small>occupied slots</small></div><div><span class="sem-dot mutex-dot"></span><b>mutex</b><strong id="mutexSem">1</strong><small>1 = available</small></div></div><div class="stats"><div><span>Produced</span><b id="produced">0</b></div><div><span>Consumed</span><b id="consumed">0</b></div><div><span>Operations</span><b id="operations">0</b></div></div></div>
+      </div>
+      <div class="panel events"><div class="panel-title"><h2>Event log</h2><span class="hint">Most recent first</span></div><div id="events"></div></div>
+      <footer>TASSIS AYMENE · HAISSAM IBRAHIM <span>ProcessFlow is an educational visualization of bounded-buffer synchronization.</span></footer>
+    </section>
+    <aside class="assistant"><div class="assistant-head"><div class="assistant-icon">✦</div><div><h2>AI Assistant</h2><span>Operating Systems guide</span></div><span class="online">●</span></div><div class="assistant-context">Ask about the simulation, semaphore values, or OS concepts. Commands like “start”, “pause”, “reset”, and “increase buffer capacity to 8” are supported.</div><div id="chat" class="chat"></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask a question…" autocomplete="off"><button aria-label="Send">↑</button></form></aside>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
